@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet"
+      href="/static/artes.css">
+
+<title>Importar Excel</title>
+
+</head>
+
+<body>
+
+<div class="painel">
+
+<h1>Importar Produtos</h1>
+
+<form action="/processar_importacao"
+      method="POST"
+      enctype="multipart/form-data">
+
+<input type="file"
+       name="arquivo"
+       accept=".xlsx"
+       required>
+
+<button type="submit">
+
+Importar Planilha
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

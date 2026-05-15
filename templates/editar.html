@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet"
+      href="/static/artes.css">
+
+<title>Editar</title>
+
+</head>
+
+<body>
+
+<div class="painel">
+
+<h1>Editar Produto</h1>
+
+<form action="/atualizar/{{ produto[0] }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+{% if produto[5] == "url" %}
+
+<img class="preview"
+     src="{{ produto[4] }}">
+
+{% else %}
+
+<img class="preview"
+     src="/static/uploads/{{ produto[4] }}">
+
+{% endif %}
+
+<input type="file"
+       name="imagem">
+
+<input type="text"
+       name="nome"
+       value="{{ produto[1] }}"
+       required>
+
+<input type="text"
+       name="codigo"
+       value="{{ produto[2] }}"
+       required>
+
+<select name="categoria"
+        required>
+
+<option value="{{ produto[3] }}">
+
+{{ produto[3] }}
+
+</option>
+
+{% for categoria in categorias %}
+
+<option value="{{ categoria[1] }}">
+
+{{ categoria[1] }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<button type="submit">
+
+Atualizar Produto
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

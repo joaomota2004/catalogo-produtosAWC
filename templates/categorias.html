@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet"
+      href="/static/artes.css">
+
+<title>Categorias</title>
+
+</head>
+
+<body>
+
+<div class="painel">
+
+<h1>Categorias</h1>
+
+<form action="/nova_categoria"
+      method="POST">
+
+<input type="text"
+       name="nome"
+       placeholder="Nome da Categoria"
+       required>
+
+<button type="submit">
+
+Adicionar Categoria
+
+</button>
+
+</form>
+
+<div class="lista-categorias">
+
+{% for categoria in categorias %}
+
+<div class="categoria-item">
+
+{{ categoria[1] }}
+
+<a class="btn excluir"
+   href="/excluir_categoria/{{ categoria[0] }}">
+
+Excluir
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

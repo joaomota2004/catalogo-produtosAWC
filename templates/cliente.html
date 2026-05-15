@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+      href="/static/artes.css">
+
+<title>Catálogo</title>
+
+</head>
+
+<body>
+
+<div class="topo">
+
+<div class="titulo">
+
+Catálogo
+
+</div>
+
+</div>
+
+<form class="pesquisa"
+      action="/buscar">
+
+<input type="text"
+       name="pesquisa"
+       placeholder="Buscar produto...">
+
+<button type="submit">
+
+Buscar
+
+</button>
+
+</form>
+
+<div class="categorias">
+
+<a href="/">Todos</a>
+
+{% for categoria in categorias %}
+
+<a href="/categoria/{{ categoria[1] }}">
+
+{{ categoria[1] }}
+
+</a>
+
+{% endfor %}
+
+</div>
+
+<div class="galeria">
+
+{% for produto in produtos %}
+
+<div class="item">
+
+{% if produto[5] == "url" %}
+
+<img src="{{ produto[4] }}">
+
+{% else %}
+
+<img src="/static/uploads/{{ produto[4] }}">
+
+{% endif %}
+
+<span class="nome">
+
+{{ produto[1] }}
+
+</span>
+
+<span class="codigo">
+
+Cód. {{ produto[2] }}
+
+</span>
+
+<span class="categoria">
+
+{{ produto[3] }}
+
+</span>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

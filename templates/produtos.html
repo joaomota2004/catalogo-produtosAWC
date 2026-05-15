@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+
+<link rel="stylesheet"
+      href="/static/artes.css">
+
+<title>Produtos</title>
+
+</head>
+
+<body>
+
+<div class="topo">
+
+<div class="titulo">
+
+Produtos
+
+</div>
+
+<a class="novo"
+   href="/admin/novo">
+
+Novo Produto
+
+</a>
+
+</div>
+
+<div class="galeria">
+
+{% for produto in produtos %}
+
+<div class="item">
+
+{% if produto[5] == "url" %}
+
+<img src="{{ produto[4] }}">
+
+{% else %}
+
+<img src="/static/uploads/{{ produto[4] }}">
+
+{% endif %}
+
+<span class="nome">
+
+{{ produto[1] }}
+
+</span>
+
+<span class="codigo">
+
+Cód. {{ produto[2] }}
+
+</span>
+
+<span class="categoria">
+
+{{ produto[3] }}
+
+</span>
+
+<div class="acoes">
+
+<a class="btn editar"
+   href="/editar/{{ produto[0] }}">
+
+Editar
+
+</a>
+
+<a class="btn excluir"
+   href="/excluir/{{ produto[0] }}">
+
+Excluir
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
